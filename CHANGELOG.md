@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Account for SetupFunction.Args possibly being a string.
+
 ## [1.0.0] - 2026-10-22
 
 - First version of the mod!

@@ -12,7 +12,9 @@ position = "after"
 payload = '''
     --#region inserted by MultiDressHelper to track trait names for SetupFunctions
     setupFunctionData.Args = setupFunctionData.Args or {}
-    setupFunctionData.Args["MultiDressHelper_TraitName"] = newTrait.Name
+    if type(setupFunctionData.Args) == "table" then
+        setupFunctionData.Args["MultiDressHelper_TraitName"] = newTrait.Name
+    end
     --#endregion
 '''
 match_indent = true
@@ -28,7 +30,9 @@ position = "after"
 payload = '''
     --#region inserted by MultiDressHelper to track trait names for SetupFunctions
     setupFunctionData.Args = setupFunctionData.Args or {}
-    setupFunctionData.Args["MultiDressHelper_TraitName"] = trait.Name
+    if type(setupFunctionData.Args) == "table" then
+        setupFunctionData.Args["MultiDressHelper_TraitName"] = trait.Name
+    end
     --#endregion
 '''
 match_indent = true
