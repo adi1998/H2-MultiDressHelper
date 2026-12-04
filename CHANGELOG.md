@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Fix Arachne boons being removed before armor is fully depleted if any other Arachne or Icarus Armor is present.
+- Fix Arachne boons being removed before armor is fully depleted if any other Arachne or Icarus armor boon is present.
 
 ## [1.0.1] - 2026-11-04
 
