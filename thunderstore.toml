@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "zerp"
 name = "MultiDressHelper"
-versionNumber = "1.0.1"
+versionNumber = "1.1.0"
 description = "Helper mod which fixes some issues when acquiring multiple Arachne or Icarus armor boons at once. Also fixes a base game bug with Arachne and Icarus armor being equipped at the same time. Meant to be used by/with other mods where this can happen."
 websiteUrl = "https://github.com/adi1998/H2-MultiDressHelper"
 containsNsfwContent = false
