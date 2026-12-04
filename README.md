@@ -1,6 +1,6 @@
 ## Multi Dress Helper
 
-Helper mod which fixes some issues when acquiring multiple Arachne boons at once. Meant to be used by/with other mods which allow such a scenario to occur.
+Helper mod which fixes some issues when acquiring multiple Arachne or Icarus Armor boons at once. Meant to be used by/with other mods which allow such a scenario to occur.
 
 ## Installation
 

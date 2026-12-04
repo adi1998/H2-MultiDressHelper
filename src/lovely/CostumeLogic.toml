@@ -46,3 +46,78 @@ SetThingProperty({ Property = "GrannyTexture", Value = costumes[#costumes], Dest
 '''
 match_indent = true
 times = 1
+
+[[patches]]
+[patches.pattern]
+target = "CostumeLogic.lua"
+pattern = '''
+function OnHealthBufferDamage( hero, damageTaken )
+'''
+position = "before"
+payload = '''
+--#region Added by MultiDressHelper
+function MultiDressHelper_IsIcarusOrArachne(traitData)
+    local source = "None"
+    if traitData.SetupFunction then
+		source = traitData.SetupFunction.Args.Source
+	elseif traitData.SetupFunctions then
+		for i, setupFunction in pairs(traitData.SetupFunctions) do
+			if setupFunction.Name == "CostumeArmor" or setupFunction.Name == "HephaestusArmor" then
+				source = setupFunction.Args.Source
+			end
+		end
+	end
+    if Contains({"Robe", "Icarus"}, source) then
+        return true
+    end
+    return false
+end
+
+function MultiDressHelper_RemoveArachneIcarusArmor()
+    local removedTraits = {}
+    for i, traitData in ipairs( CurrentRun.Hero.Traits ) do
+		if MultiDressHelper_IsIcarusOrArachne(traitData) then
+			table.insert(removedTraits, traitData)
+		end
+	end
+    for _, traitData in pairs( removedTraits ) do
+        while HeroHasTrait(traitData.Name) do
+            RemoveTraitData(CurrentRun.Hero, traitData)
+        end
+    end
+end
+--#endregion
+
+'''
+match_indent = true
+times = 1
+
+[[patches]]
+[patches.pattern]
+target = "CostumeLogic.lua"
+pattern = '''
+if not topSourceTrait.Invincible and not HeroHasTrait("InvulnerableArmor") then
+'''
+position = "at"
+payload = '''
+--#region Modified by MultiDressHelper
+if not topSourceTrait.Invincible and not MultiDressHelper_IsIcarusOrArachne(topSourceTrait) then
+--#endregion
+'''
+match_indent = true
+times = 1
+
+[[patches]]
+[patches.pattern]
+target = "CostumeLogic.lua"
+pattern = '''
+if armorBroken and CurrentRun.Hero.HealthBuffer == 0 then
+'''
+position = "after"
+payload = '''
+    --#region Modified by MultiDressHelper
+    MultiDressHelper_RemoveArachneIcarusArmor()
+    --#endregion
+'''
+match_indent = true
+times = 1
